@@ -68,7 +68,7 @@ Trigger:
 Behavior:
 
 - Reads version from `config.json`
-- Replaces `###VERSION###` in:
+- Replaces `##VER##` in:
     - `web/index.html`
     - `web/scripts/index.mjs`
 - Creates a web zip named `<repo>-web-vX.X.X.zip`

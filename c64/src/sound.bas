@@ -19,16 +19,14 @@ return
 
 playIntroMusicPartSub:
     # play not based on time passed
-    ts=(ti-t)
-    i=0
-    if ts>80 then t=ti:goto startSound
-    if ts>60 then i=3:goto startSound
-    if ts>40 then i=2:goto startSound
-    if ts>20 then i=1:goto startSound
-    startSound:
+    h = h + 1
+    if h < 5 then playIntroMusicPartEnd
+    h = 0 : i = i + 1
+    if i > 47 then i = 0
     gosub startSoundSub
     poke s+1,im(i)
     poke s+4,17
+    playIntroMusicPartEnd:
 return
 
 startSoundSub:
@@ -38,8 +36,8 @@ startSoundSub:
 return
 
 seedMusicArraySub:
-    im(0)=5
-    im(1)=40
-    im(2)=10
-    im(3)=30
+    for i = 0 to 47
+        read h
+        im(i) = h
+    next
 return

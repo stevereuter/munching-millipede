@@ -19,7 +19,7 @@ fi
 echo "🔨 Building C64 project..."
 
 # Temporarily inject version for build
-sed -i.bak "s/###VERSION###/$VERSION/g" "c64/src/intro.bas"
+sed -i.bak "s/##VER##/$VERSION/g" "c64/src/intro.bas"
 trap 'mv -f "c64/src/intro.bas.bak" "c64/src/intro.bas" 2>/dev/null || true' EXIT
 
 # Use Python compiler to rebuild (from VS64 extension)

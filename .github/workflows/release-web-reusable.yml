@@ -39,8 +39,8 @@ jobs:
                   rm -rf dist-web
                   cp -R web dist-web
 
-                  sed -i "s/###VERSION###/${{ steps.version.outputs.version }}/g" dist-web/index.html
-                  sed -i "s/###VERSION###/${{ steps.version.outputs.version }}/g" dist-web/scripts/index.mjs
+                  sed -i "s/##VER##/${{ steps.version.outputs.version }}/g" dist-web/index.html
+                  sed -i "s/##VER##/${{ steps.version.outputs.version }}/g" dist-web/scripts/index.mjs
 
             - name: Build web zip name
               id: zip

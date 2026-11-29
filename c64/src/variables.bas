@@ -1,5 +1,5 @@
 # head, tail, pointers, loop, direction, and food
-h=0:lh=0:t=0:hx=0:tx=0:lp=0:di=0:fd=-1
+h=0:lh=0:t=0:hx=0:tx=0:lp=0:di=0:fd=-1:i$=""
 # characters, poke registers, colors, level
 mi=81:em=32:hr=83:bl=102:ps=52224:pc=55296:s=54272:sy=58732:gr=13:br=9:lv=2
 # loop max, row, true, food count, grow, gameover, score, x, y, random number
@@ -19,7 +19,7 @@ dim s$(3)
 # game over text
 dim e$(8)
 # intro music array
-dim im(16)
+dim im(48)
 
 # seed data
 gosub initBorderArraySub

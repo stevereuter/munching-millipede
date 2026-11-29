@@ -23,50 +23,53 @@ for lp=zr to lm
     # collision detected, set loop to max to end game
     if ov then lp=lm:goto gameLoopDone
 
-    # check food collision/collected
+    # add new food if non exist
+    if fd = tr then gosub addNewFoodSub
+
+    # no food collision
     if fd <> h then goto destroyFood
-    gw=tr
-    fd=tr
-    sc=sc+10+lv
+    # is food collition
+    gw = tr
+    fd = tr
+    sc = sc + 10 + lv
     gosub playScoreSoundSub
-    fc=fc+n1
+    fc = fc + n1
 
     destroyFood:
-    # remove heart if not collected, could be unreachable
-    if lp<100 then removeFoodDone
-    m(fd)=0
-    poke ps+fd,em
-    fd=tr
+    # remove heart if not collected in 100 loops, could be unreachable
+    if lp < 100 then removeFoodDone
+    m(fd) = 0
+    poke ps + fd, em
+    fd = tr
     removeFoodDone:
 
     # update head
     gosub drawHeadSub
 
-    # update tail
+    # skip tail if grow
     if gw then goto updateTailEnd
-    poke ps+t,em
-    m(t)=zr
+    # update tail
+    poke ps + t, em
+    m(t) = zr
     # update tail pointer, set to 0 if at the end of the array
-    tx=tx+n1
-    if tx>899 then tx=0
-    t=pa(tx)
+    tx = tx + n1
+    if tx > 899 then tx = 0
+    t = pa(tx)
     updateTailEnd:
 
-    if fd=tr then gosub addNewFoodSub
-
     if not gw then gameLoopDone
-    gw=zr
+    gw = zr
     # update score
-    tx$="{rvon}"+mid$(str$(sc),n2)+"{rvof}"
-    x=n8:y=zr:gosub writeTextSub
+    x = n8 : y = zr : gosub locateCursorSub
+    print "{rvon}"; sc; "{rvof}";
 
-    # update level
-    z=fc/10
-    if int(z)-z <> zr then goto gameLoopDone
-    rn=int(rnd(.)*918)+41
+    # update level, add obstacle
+    z = fc / 10
+    if int(z) - z <> zr then goto gameLoopDone
+    rn = int(rnd(.) * 918) + 41
     if m(rn) then goto gameLoopDone
-    if rn=fd then goto gameLoopDone
-    i=rn:gosub addBlockSub
+    if rn = fd then goto gameLoopDone
+    i = rn : gosub addBlockSub
 
     gameLoopDone:
 next

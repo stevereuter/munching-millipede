@@ -23,17 +23,21 @@ return
 # init Text Arrays Sub
 initTextArraysSub:
     # starting countdown text
-    s$(0)="{blk}ready"
+    s$(0)="{blk}ready "
     s$(1)=" set  "
-    s$(2)="go!{brn}"
+    s$(2)=" go!  {brn}"
     # game over text
-    tx$="*            *"
     e$(0)="{blk}**************"
-    e$(1)=tx$
+    e$(1)="*            *"
     e$(2)="* game  over *"
-    e$(3)=tx$
-    e$(4)=tx$
-    e$(5)=tx$
-    e$(6)=tx$
+    e$(3)="*            *"
+    e$(4)="*            *"
+    e$(5)="*            *"
+    e$(6)="*            *"
     e$(7)="**************"
 return
+
+# music
+data 5, 40, 10, 30, 5, 40, 10, 30, 5, 70, 60, 50, 30, 50, 40, 30
+data 5, 40, 10, 30, 5, 40, 10, 30, 5, 30, 40, 50, 60, 70, 50, 30
+data 5, 40, 10, 30, 5, 40, 10, 30, 20, 60, 20, 60, 70, 80, 0, 0
