@@ -21,7 +21,7 @@ introScreenSub:
     y = 18 : gosub locateCursorSub : print "a: left";
     y = 19 : gosub locateCursorSub : print "d: right";
     x = 10 : y = 22 : gosub locateCursorSub : print "press space to start";
-    x = 4 : y = 24 : gosub locateCursorSub : print "{152}{64}2026 steviesaurus dev v##VER##";
+    x = 4 : y = 24 : gosub locateCursorSub : print "{152}{64}2026 steviesaurus dev v##VER##{wht}";
     tn=0
 
     introLoopStart:
@@ -40,7 +40,7 @@ introScreenSub:
         setLevelDown:
         if lv > 0 then lv = lv - 1
         showLevel:
-        x = 24 : y = 11 : gosub locateCursorSub : print "{wht}"; lv;
+        x = 24 : y = 11 : gosub locateCursorSub : print lv;
     goto introLoopStart
 
     introLoopDone:
