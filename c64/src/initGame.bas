@@ -22,6 +22,5 @@ hx = n3
 h = pa(hx)
 if tn > 0 then gosub setTrainerLengthSub
 gosub createGameLevelSub
-gosub addNewFoodSub
 gosub writeHighScoreSub
 gosub showStartCountdownSub
