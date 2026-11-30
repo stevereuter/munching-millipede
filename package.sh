@@ -23,7 +23,7 @@ sed -i.bak "s/##VER##/$VERSION/g" "c64/src/intro.bas"
 trap 'mv -f "c64/src/intro.bas.bak" "c64/src/intro.bas" 2>/dev/null || true' EXIT
 
 # Use Python compiler to rebuild (from VS64 extension)
-BC_EXE="$HOME/.vscode/extensions/rosc.vs64-2.6.2/tools/bc.py"
+BC_EXE="$HOME/.vscode/extensions/rosc.vs64-2.7.4/tools/bc.py"
 
 if command -v python3 &> /dev/null && [ -f "$BC_EXE" ]; then
     python3 "$BC_EXE" --crunch --map "c64/build/The Munching Millipede.bmap" \

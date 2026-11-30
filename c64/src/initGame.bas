@@ -11,6 +11,8 @@ tx = zr
 hx = zr
 lh = t
 
+if mg then mm = lv + 1
+
 for h=t to t+n3
     # set path/history
     pa(hx) = h

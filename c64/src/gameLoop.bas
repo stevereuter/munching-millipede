@@ -1,4 +1,4 @@
-for lp=zr to lm
+for lp = zr to lm
     get in$
 
     # save last head position
@@ -21,7 +21,7 @@ for lp=zr to lm
     # check collision
     ov=m(h)
     # collision detected, set loop to max to end game
-    if ov then lp=lm:goto gameLoopDone
+    if ov then lp = lm : goto gameLoopDone
 
     # add new food if non exist
     if fd = tr then gosub addNewFoodSub
@@ -31,6 +31,7 @@ for lp=zr to lm
     # is food collition
     gw = tr
     fd = tr
+    if mg then gosub nextMemoryFoodHandlerSub
     sc = sc + 10 + lv
     gosub playScoreSoundSub
     fc = fc + n1
@@ -41,6 +42,7 @@ for lp=zr to lm
     m(fd) = 0
     poke ps + fd, em
     fd = tr
+    if mg then gosub nextMemoryFoodHandlerSub
     removeFoodDone:
 
     # update head

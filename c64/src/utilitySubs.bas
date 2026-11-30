@@ -8,13 +8,54 @@ return
 
 # add New Food Sub
 addNewFoodSub:
+    # if memory game, next heart or feed new hearts
+    if mg then gosub memoryFoodHandlerSub : goto addNewFoodEnd
     rn = int(rnd(.) * 1000)
     if m(rn) then goto addNewFoodEnd
     fd = rn
-    poke pc + fd, n2
-    poke ps + fd, hr
+    gosub drawHeartSub
     lp = zr
     addNewFoodEnd:
+return
+
+nextMemoryFoodHandlerSub:
+    mc = mc - 1
+    if mc < zr then nextMemoryFoodHandlerEnd
+    fd = ms(mc)
+    m(fd) = zr
+    lp = zr
+
+    nextMemoryFoodHandlerEnd:
+return
+
+memoryFoodHandlerSub:
+    if mm < 24 then mm = mm + 1
+    
+    mc = 0
+    feederLoop:
+        rn = int(rnd(.) * 1000)
+        if m(rn) then feederLoop
+        m(rn) = tr
+        ms(mc) = rn
+        mc = mc + 1
+        if mc <= mm then feederLoop
+
+    # show the food
+    for rn = mm to 0 step -1
+        fd = ms(rn)
+        gosub drawHeartSub
+        for ii = 0 to 500 : next
+    next
+    mc = mm
+    fd = ms(mc)
+    m(fd) = zr
+return
+
+drawHeartSub:
+    ii = n2
+    if mg then ii = int(rnd(.) * 8)
+    poke pc + fd, cr(ii)
+    poke ps + fd, hr
 return
 
 # write High Score Sub

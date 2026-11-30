@@ -37,6 +37,12 @@ initTextArraysSub:
     e$(7)="**************"
 return
 
+initColorsSub:
+    for i = zr to 7
+        cr(i) = i
+    next
+return
+
 # music
 data 5, 40, 10, 30, 5, 40, 10, 30, 5, 70, 60, 50, 30, 50, 40, 30
 data 5, 40, 10, 30, 5, 40, 10, 30, 5, 30, 40, 50, 60, 70, 50, 30
